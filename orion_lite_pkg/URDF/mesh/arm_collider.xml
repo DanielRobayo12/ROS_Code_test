@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<urdf_kitchen_collider version="1.0">
+  <mesh_file>arm.stl</mesh_file>
+  <collider type="box">
+    <geometry size_x="0.2788" size_y="1.2080" size_z="0.3963"/>
+    <position x="0.0005" y="-0.4653" z="0.1989"/>
+    <rotation roll="0.000000" pitch="0.000000" yaw="0.000000"/>
+  </collider>
+</urdf_kitchen_collider>

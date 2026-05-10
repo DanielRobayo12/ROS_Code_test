@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<urdf_kitchen_collider version="1.0">
+  <mesh_file>free_wheel.stl</mesh_file>
+  <collider type="sphere">
+    <geometry radius="0.2837"/>
+    <position x="0.0000" y="0.0000" z="0.0000"/>
+    <rotation roll="0.000000" pitch="0.000000" yaw="0.000000"/>
+  </collider>
+</urdf_kitchen_collider>

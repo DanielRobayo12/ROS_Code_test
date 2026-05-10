@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urdf_kitchen_collider>
+    <collider type="box">
+        <geometry size_x="0.2788" size_y="1.2080" size_z="0.3963" />
+        <position x="0.000500" y="0.465300" z="0.198900" />
+        <rotation roll="-0.000000" pitch="0.000000" yaw="-0.000000" />
+    </collider>
+</urdf_kitchen_collider>

@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<urdf_kitchen_collider version="1.0">
+  <mesh_file>wheel.stl</mesh_file>
+  <collider type="cylinder">
+    <geometry radius="0.2750" length="0.2500"/>
+    <position x="0.0000" y="-0.0000" z="0.0000"/>
+    <rotation roll="1.570796" pitch="0.000000" yaw="1.570796"/>
+  </collider>
+</urdf_kitchen_collider>

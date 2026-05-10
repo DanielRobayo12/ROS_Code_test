@@ -1,0 +1,209 @@
+<?xml version="1.0"?>
+<robot name="mesh">
+
+<!-- material color setting -->
+<material name="#e5e5e5">
+  <color rgba="0.900 0.900 0.900 1.0"/>
+</material>
+<material name="#ffffff">
+  <color rgba="1.000 1.000 1.000 1.0"/>
+</material>
+
+  <link name="base_link"/>
+
+
+  <joint name="base_link_to_body2" type="fixed">
+    <origin xyz="0 0 0" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="body2"/>
+  </joint>
+
+  <link name="body2">
+    <inertial>
+      <origin xyz="-0.00042 0.088892 1.382295" rpy="0.0 0.0 0.0"/>
+      <mass value="10.194991799956"/>
+      <inertia ixx="16.06433294" ixy="-0.20569342" ixz="0.03591524" iyy="16.012574900000001" iyz="-0.41250185" izz="10.904974770000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://orion_lite_pkg/URDF/mesh_description/meshes/body2.stl"/>
+      </geometry>
+      <material name="#e5e5e5"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0004 0.0184 1.5479" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="2.0 2.0 2.967"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="body2_to_arm" type="revolute">
+    <origin xyz="1.0 0.5 0.7" rpy="0.0 1.5707963267948966 0.0"/>
+    <axis xyz="0 0 1"/>
+    <parent link="body2"/>
+    <child link="arm"/>
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1.37" velocity="7.0"/>
+    <dynamics damping="0.18" friction="0.005"/>
+  </joint>
+  <gazebo reference="body2_to_arm">
+    <implicitSpringDamper>true</implicitSpringDamper>
+    <springStiffness>100</springStiffness>
+    <springReference>0.0</springReference>
+  </gazebo>
+
+  <link name="arm">
+    <inertial>
+      <origin xyz="0.000516 -0.321041 0.276827" rpy="0.0 0.0 0.0"/>
+      <mass value="0.054477808624"/>
+      <inertia ixx="0.00854467" ixy="0.00000419" ixz="0.00000223" iyy="0.00376812" iyz="0.00098437" izz="0.00833198"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://orion_lite_pkg/URDF/mesh_description/meshes/arm.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0005 -0.4653 0.1989" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <box size="0.2788 1.208 0.3963"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="body2_to_mirrored_arm" type="revolute">
+    <origin xyz="-1.0 0.5 0.7" rpy="-3.141592653589793 1.5707963267948966 0.0"/>
+    <axis xyz="0 0 1"/>
+    <parent link="body2"/>
+    <child link="mirrored_arm"/>
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1.37" velocity="7.0"/>
+    <dynamics damping="0.18" friction="0.005"/>
+  </joint>
+  <gazebo reference="body2_to_mirrored_arm">
+    <implicitSpringDamper>true</implicitSpringDamper>
+    <springStiffness>100</springStiffness>
+    <springReference>0.0</springReference>
+  </gazebo>
+
+  <link name="mirrored_arm">
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <mass value="0"/>
+      <inertia ixx="0.00854467" ixy="0.00000419" ixz="0.00000223" iyy="0.00376812" iyz="0.00098437" izz="0.00833198"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://orion_lite_pkg/URDF/mesh_description/meshes/mirrored_arm.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0005 0.4653 0.1989" rpy="-0.0 0.0 -0.0"/>
+      <geometry>
+        <box size="0.2788 1.208 0.3963"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="body2_to_wheel" type="revolute">
+    <origin xyz="0.7 -0.4 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="1 0 0"/>
+    <parent link="body2"/>
+    <child link="wheel"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1.37" velocity="7.0"/>
+    <dynamics damping="0.18" friction="0.005"/>
+  </joint>
+  <gazebo reference="body2_to_wheel">
+    <implicitSpringDamper>true</implicitSpringDamper>
+    <springStiffness>100</springStiffness>
+    <springReference>0.0</springReference>
+  </gazebo>
+
+  <link name="wheel">
+    <inertial>
+      <origin xyz="-0.0 0.0 -0.0" rpy="0.0 0.0 0.0"/>
+      <mass value="0.061858856189"/>
+      <inertia ixx="0.00307213" ixy="0" ixz="0" iyy="0.0023361" iyz="-0.00000717" izz="0.00227842"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://orion_lite_pkg/URDF/mesh_description/meshes/wheel.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.02741556207715685 0.0 0.02741556207715685"/>
+      <geometry>
+        <cylinder radius="0.275" length="0.25"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="body2_to_wheel 1" type="revolute">
+    <origin xyz="-0.7 -0.4 0.0" rpy="0.0 0.0 0.0"/>
+    <axis xyz="1 0 0"/>
+    <parent link="body2"/>
+    <child link="wheel 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1.37" velocity="7.0"/>
+    <dynamics damping="0.18" friction="0.005"/>
+  </joint>
+  <gazebo reference="body2_to_wheel 1">
+    <implicitSpringDamper>true</implicitSpringDamper>
+    <springStiffness>100</springStiffness>
+    <springReference>0.0</springReference>
+  </gazebo>
+
+  <link name="wheel 1">
+    <inertial>
+      <origin xyz="-0.0 0.0 -0.0" rpy="0.0 0.0 0.0"/>
+      <mass value="0.061858856189"/>
+      <inertia ixx="0.00307213" ixy="0" ixz="0" iyy="0.0023361" iyz="-0.00000717" izz="0.00227842"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://orion_lite_pkg/URDF/mesh_description/meshes/wheel.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.02741556207715685 0.0 0.02741556207715685"/>
+      <geometry>
+        <cylinder radius="0.275" length="0.25"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="body2_to_free_wheel" type="fixed">
+    <origin xyz="0.0 0.7 0.0" rpy="0.0 0.0 0.0"/>
+    <parent link="body2"/>
+    <child link="free_wheel"/>
+  </joint>
+
+  <link name="free_wheel">
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <mass value="0.094084536326"/>
+      <inertia ixx="0.00292299" ixy="-0" ixz="0" iyy="0.00292299" iyz="0" izz="0.00291662"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://orion_lite_pkg/URDF/mesh_description/meshes/free_wheel.stl"/>
+      </geometry>
+      <material name="#ffffff"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+      <geometry>
+        <sphere radius="0.2837"/>
+      </geometry>
+    </collision>
+  </link>
+
+</robot>

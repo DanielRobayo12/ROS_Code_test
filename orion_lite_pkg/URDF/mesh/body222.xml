@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urdf_part>
+    <material name="#E5E5E5">
+        <color rgba="0.900000 0.900000 0.900000 1.000000" />
+    </material>
+    <link name="body2">
+        <visual>
+            <origin xyz="-0.000420 0.088892 1.382295" rpy="0.000000 0.000000 0.000000"/>
+            <material name="#E5E5E5" />
+        </visual>
+        <inertial>
+            <origin xyz="-0.000420 0.088892 1.382295" rpy="0.000000 0.000000 0.000000"/>
+            <mass value="10.194991799956"/>
+            <volume value="10.194991799956"/>
+            <inertia ixx="16.06433294" ixy="-0.20569342" ixz="0.03591524" iyy="16.012574900000001" iyz="-0.41250185" izz="10.904974770000001"/>
+        </inertial>
+        <center_of_mass>-0.000420 0.088892 1.382295</center_of_mass>
+    </link>
+    <massless_decoration>false</massless_decoration>
+    <hide_mesh>false</hide_mesh>
+    <point name="point1" type="fixed">
+        <point_xyz>1.000000 0.500000 0.700000</point_xyz>
+        <point_angle>3.141593 3.141593 0.000000</point_angle>
+    </point>
+    <point name="point2" type="fixed">
+        <point_xyz>-1.000000 0.500000 0.700000</point_xyz>
+        <point_angle>0.000000 -3.141593 0.000000</point_angle>
+    </point>
+    <point name="point3" type="fixed">
+        <point_xyz>0.700000 -0.400000 0.000000</point_xyz>
+        <point_angle>0.000000 0.000000 0.000000</point_angle>
+    </point>
+    <point name="point4" type="fixed">
+        <point_xyz>-0.700000 -0.400000 0.000000</point_xyz>
+        <point_angle>0.000000 0.000000 0.000000</point_angle>
+    </point>
+    <point name="point5" type="fixed">
+        <point_xyz>0.000000 0.700000 0.000000</point_xyz>
+        <point_angle>0.000000 0.000000 0.000000</point_angle>
+    </point>
+    <joint type="revolute">
+        <axis xyz="1 0 0" />
+        <limit lower="-3.141592653589793" upper="3.141592653589793" effort="1.37" velocity="7" />
+        <dynamics damping="0.18" stiffness="100" kv="1" margin="0.0035" armature="0.01" frictionloss="0.005" />
+    </joint>
+    <collider type="primitive" file="body2_collider.xml" />
+</urdf_part>
